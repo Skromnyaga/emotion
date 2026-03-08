@@ -2,7 +2,6 @@ package specs;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
-import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,6 +36,7 @@ import pages.account.PersonalInformationPage;
 import pages.sidebar.SidebarBlock;
 import utils.CustomFramework;
 import utils.ProfilesMethods;
+import utils.TestConfig;
 
 import static com.codeborne.selenide.Selenide.open;
 import static specs.BaseConstant.LoginInformation.LOGIN;
@@ -82,20 +82,32 @@ public class BaseTest {
     protected TranslationsPage translationsPage = new TranslationsPage();
     protected DistributorsPage distributorsPage = new DistributorsPage();
 
+    private static String requireValue(String value, String hint) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException("Missing required test configuration: " + hint);
+        }
+        return value;
+    }
+
     public void setUp() {
-        Configuration.browser = "firefox";
-        Configuration.browserSize = "1920x1080";
-        Configuration.headless = false;
-        Configuration.timeout = 10000;
-        Configuration.pageLoadTimeout = 60000;
-        open(DEV_ORG_URL);
+        Configuration.browser = TestConfig.get("test.browser", "TEST_BROWSER", "firefox");
+        Configuration.browserSize = TestConfig.get("test.browserSize", "TEST_BROWSER_SIZE", "1920x1080");
+        Configuration.headless = Boolean.parseBoolean(TestConfig.get("test.headless", "TEST_HEADLESS", "false"));
+        Configuration.timeout = Long.parseLong(TestConfig.get("test.timeoutMs", "TEST_TIMEOUT_MS", "10000"));
+        Configuration.pageLoadTimeout = Long.parseLong(TestConfig.get("test.pageLoadTimeoutMs", "TEST_PAGELOAD_TIMEOUT_MS", "60000"));
+        open(TestConfig.get("test.baseUrl", "TEST_BASE_URL", DEV_ORG_URL));
 
     }
 
     @BeforeEach()
     public void init() {
         setUp();
-        loginPage.login(LOGIN, PASSWORD);
+        String login = requireValue(TestConfig.get("test.login", "TEST_LOGIN", LOGIN), "test.login / TEST_LOGIN");
+        String password = requireValue(TestConfig.get("test.password", "TEST_PASSWORD", PASSWORD), "test.password / TEST_PASSWORD");
+        loginPage.login(
+                login,
+                password
+        );
     }
 
     @AfterEach()

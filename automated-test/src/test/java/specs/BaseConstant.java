@@ -1,6 +1,7 @@
 package specs;
 
 import com.codeborne.selenide.SelenideElement;
+import utils.TestConfig;
 
 import static com.codeborne.selenide.Selenide.$x;
 
@@ -14,42 +15,42 @@ public class BaseConstant {
     }
 
     public static class LoginInformation {
-        public final static String LOGIN = "artyom.m@tahion.pro";
-        public final static String PASSWORD = "Password";
-        public final static String PASSWORD2 = "Pk$32111";
-        public final static String INCORRECT_LOGIN = "QWEar1tyom.m+1@tahion.pro";
-        public final static String EXIST_LOGIN_WITH_DIFFERENT_CASE = "dAniEl+102@tahion.pro";
-        public final static String INCORRECT_PASSWORD = "123123123QWE";
-        public final static String DEFAULT_USER_LOGIN = "artyom.m+1@tahion.pro";
-        public final static String LOW_BALANCE_LOGIN = "daniel+777@tahion.pro";
-        public final static String DEFAULT_USER_PASS = "123123123";
-        public final static String PRODUCTION_ADMIN_LOG = "artyom.m+1@tahion.pro";
-        public final static String PRODUCTION_ADMIN_PASS = "123123123q";
-        public final static String PRODUCTION_DEFAULT_USER_LOG = "";
-        public final static String PRODUCTION_DEFAULT_USER_PASS = "";
-        public final static String ROLES_LOGIN = "artyom.m+228@tahion.pro";
-        public final static String ROLES_PASS = "KSYLLW3Z";
-        public final static String LOGIN_USER_98 = "artyom.m+98@tahion.pro";
-        public final static String PASSWORD_USER_98 = "T6XWAMNT";
-        public final static String LOGIN_WITHOUT_ORG_INFO = "artyom.m+229@tahion.pro";
-        public final static String PASS_WITHOUT_ORG_INFO = "5HCE3C8D";
-        public final static String LOGIN_USER_WITHOUT_BILLING = "artyom.m+488@tahion.pro";
-        public final static String PASS_USER_WITHOUT_BILLING = "KAJ165MZ";
-        public final static String CLEAR_ACC_LOGIN = "artyom.m+493@tahion.pro";
-        public final static String LOGIN_WITHOUT_JSON_MODIFY_PERMISSION = "artyom.m+01@tahion.pro";
-        public final static String LOGIN_WITHOUT_JSON_READ_PERMISSION = "artyom.m+228@tahion.pro";
-        public final static String PASSWORD_WITHOUT_JSON_READ_PERMISSION = "KSYLLW3Z";
-        public final static String LOW_LEVEL_PERMISSION_LOGIN = "artyom.m+494@tahion.pro";
-        public final static String PLATINUM_ACCOUNT_LOGIN = "artyom.m+996@tahion.pro";
-        public final static String EMPTY_ACCOUNT = "artyom.m+992@tahion.pro";
-        public final static String USER_WITHOUT_PREMIUM_SERVICES = "daniel+15@tahion.pro";
-        public final static String USER_WITHOUT_PREMIUM_SERVICES_2 = "daniel+90@tahion.pro";
-        public final static String ORG_APPTONE_ADMIN = "daniel+16@tahion.pro";
-        public final static String EMPTY_APPTONE_USER = "daniel+90@tahion.pro";
-        public final static String DEFAULT_APPTONE_USER = "daniel@tahion.pro";
-        public final static String DEFAULT_DR_USER = "daniel+qa12@tahion.pro";
-        public final static String USER_WITH_CAMPAIGN_READ_PERMISSION = "daniel+200@tahion.pro";
-        public final static String USER_WITHOUT_CAMPAIGN_READ_EDIT_PERMISSION = "daniel+660@tahion.pro";
+        public final static String LOGIN = TestConfig.get("test.login", "TEST_LOGIN", "");
+        public final static String PASSWORD = TestConfig.get("test.password", "TEST_PASSWORD", "");
+        public final static String PASSWORD2 = TestConfig.get("test.password2", "TEST_PASSWORD2", "");
+        public final static String INCORRECT_LOGIN = TestConfig.get("test.incorrectLogin", "TEST_INCORRECT_LOGIN", "invalid@example.com");
+        public final static String EXIST_LOGIN_WITH_DIFFERENT_CASE = TestConfig.get("test.existLoginDifferentCase", "TEST_EXIST_LOGIN_DIFFERENT_CASE", "Test.User@example.com");
+        public final static String INCORRECT_PASSWORD = TestConfig.get("test.incorrectPassword", "TEST_INCORRECT_PASSWORD", "incorrect-password");
+        public final static String DEFAULT_USER_LOGIN = TestConfig.get("test.defaultUserLogin", "TEST_DEFAULT_USER_LOGIN", "");
+        public final static String LOW_BALANCE_LOGIN = TestConfig.get("test.lowBalanceLogin", "TEST_LOW_BALANCE_LOGIN", "");
+        public final static String DEFAULT_USER_PASS = TestConfig.get("test.defaultUserPass", "TEST_DEFAULT_USER_PASS", "");
+        public final static String PRODUCTION_ADMIN_LOG = TestConfig.get("test.productionAdminLogin", "TEST_PRODUCTION_ADMIN_LOGIN", "");
+        public final static String PRODUCTION_ADMIN_PASS = TestConfig.get("test.productionAdminPass", "TEST_PRODUCTION_ADMIN_PASS", "");
+        public final static String PRODUCTION_DEFAULT_USER_LOG = TestConfig.get("test.productionDefaultUserLogin", "TEST_PRODUCTION_DEFAULT_USER_LOGIN", "");
+        public final static String PRODUCTION_DEFAULT_USER_PASS = TestConfig.get("test.productionDefaultUserPass", "TEST_PRODUCTION_DEFAULT_USER_PASS", "");
+        public final static String ROLES_LOGIN = TestConfig.get("test.rolesLogin", "TEST_ROLES_LOGIN", "");
+        public final static String ROLES_PASS = TestConfig.get("test.rolesPass", "TEST_ROLES_PASS", "");
+        public final static String LOGIN_USER_98 = TestConfig.get("test.loginUser98", "TEST_LOGIN_USER_98", "");
+        public final static String PASSWORD_USER_98 = TestConfig.get("test.passwordUser98", "TEST_PASSWORD_USER_98", "");
+        public final static String LOGIN_WITHOUT_ORG_INFO = TestConfig.get("test.loginWithoutOrgInfo", "TEST_LOGIN_WITHOUT_ORG_INFO", "");
+        public final static String PASS_WITHOUT_ORG_INFO = TestConfig.get("test.passWithoutOrgInfo", "TEST_PASS_WITHOUT_ORG_INFO", "");
+        public final static String LOGIN_USER_WITHOUT_BILLING = TestConfig.get("test.loginWithoutBilling", "TEST_LOGIN_WITHOUT_BILLING", "");
+        public final static String PASS_USER_WITHOUT_BILLING = TestConfig.get("test.passWithoutBilling", "TEST_PASS_WITHOUT_BILLING", "");
+        public final static String CLEAR_ACC_LOGIN = TestConfig.get("test.clearAccountLogin", "TEST_CLEAR_ACCOUNT_LOGIN", "");
+        public final static String LOGIN_WITHOUT_JSON_MODIFY_PERMISSION = TestConfig.get("test.loginWithoutJsonModifyPermission", "TEST_LOGIN_WITHOUT_JSON_MODIFY_PERMISSION", "");
+        public final static String LOGIN_WITHOUT_JSON_READ_PERMISSION = TestConfig.get("test.loginWithoutJsonReadPermission", "TEST_LOGIN_WITHOUT_JSON_READ_PERMISSION", "");
+        public final static String PASSWORD_WITHOUT_JSON_READ_PERMISSION = TestConfig.get("test.passwordWithoutJsonReadPermission", "TEST_PASSWORD_WITHOUT_JSON_READ_PERMISSION", "");
+        public final static String LOW_LEVEL_PERMISSION_LOGIN = TestConfig.get("test.lowLevelPermissionLogin", "TEST_LOW_LEVEL_PERMISSION_LOGIN", "");
+        public final static String PLATINUM_ACCOUNT_LOGIN = TestConfig.get("test.platinumAccountLogin", "TEST_PLATINUM_ACCOUNT_LOGIN", "");
+        public final static String EMPTY_ACCOUNT = TestConfig.get("test.emptyAccountLogin", "TEST_EMPTY_ACCOUNT_LOGIN", "");
+        public final static String USER_WITHOUT_PREMIUM_SERVICES = TestConfig.get("test.userWithoutPremiumServices", "TEST_USER_WITHOUT_PREMIUM_SERVICES", "");
+        public final static String USER_WITHOUT_PREMIUM_SERVICES_2 = TestConfig.get("test.userWithoutPremiumServices2", "TEST_USER_WITHOUT_PREMIUM_SERVICES_2", "");
+        public final static String ORG_APPTONE_ADMIN = TestConfig.get("test.orgAppToneAdmin", "TEST_ORG_APPTONE_ADMIN", "");
+        public final static String EMPTY_APPTONE_USER = TestConfig.get("test.emptyAppToneUser", "TEST_EMPTY_APPTONE_USER", "");
+        public final static String DEFAULT_APPTONE_USER = TestConfig.get("test.defaultAppToneUser", "TEST_DEFAULT_APPTONE_USER", "");
+        public final static String DEFAULT_DR_USER = TestConfig.get("test.defaultDrUser", "TEST_DEFAULT_DR_USER", "");
+        public final static String USER_WITH_CAMPAIGN_READ_PERMISSION = TestConfig.get("test.userWithCampaignReadPermission", "TEST_USER_WITH_CAMPAIGN_READ_PERMISSION", "");
+        public final static String USER_WITHOUT_CAMPAIGN_READ_EDIT_PERMISSION = TestConfig.get("test.userWithoutCampaignReadEditPermission", "TEST_USER_WITHOUT_CAMPAIGN_READ_EDIT_PERMISSION", "");
     }
 
     public static class CouponTypesInformation {
@@ -81,10 +82,10 @@ public class BaseConstant {
     }
 
     public static class DockerInformation {
-        public final static String API_KEY = "2b767581-1f1d-484f-a1b3-5f79d2183b71";
-        public final static String API_KEY_PASSWORD = "LF$JZVEJ1LB9SAYG8$^D%91UK8V)P(JZMYJCC#T8D1B1GZVB5NVLKYU@PWJQBTNC";
+        public final static String API_KEY = TestConfig.get("test.dockerApiKey", "TEST_DOCKER_API_KEY", "");
+        public final static String API_KEY_PASSWORD = TestConfig.get("test.dockerApiKeyPassword", "TEST_DOCKER_API_KEY_PASSWORD", "");
         public final static String DOCKER_NAME = "160323 Test application eee";
-        public final static String DOCKER_LICENSE = "";
+        public final static String DOCKER_LICENSE = TestConfig.get("test.dockerLicense", "TEST_DOCKER_LICENSE", "");
     }
 
     public static class CustomerSupportInformation {
@@ -139,9 +140,9 @@ public class BaseConstant {
     }
 
     public static class ChangePersonalInfo {
-        public final static String CURRENT_PASSWORD = "123123123";
-        public final static String NEW_PASSWORD = "123123123";
-        public final static String REPEAT_PASSWORD = "123123123";
+        public final static String CURRENT_PASSWORD = TestConfig.get("test.currentPassword", "TEST_CURRENT_PASSWORD", "");
+        public final static String NEW_PASSWORD = TestConfig.get("test.newPassword", "TEST_NEW_PASSWORD", "");
+        public final static String REPEAT_PASSWORD = TestConfig.get("test.repeatPassword", "TEST_REPEAT_PASSWORD", "");
         public final static String JOB_TITLE = "New job title test";
         public final static String PERSONAL_PHONE_NUMBER = "467654321";
         public final static String OFFICE_NUMBER = "123";
@@ -152,19 +153,19 @@ public class BaseConstant {
     public static class PaymentInformation {
         public final static String PAYMENT_FIRST_NAME = "Test";
         public final static String PAYMENT_LAST_NAME = "User";
-        public final static String PERSONAL_ID = "";
-        public final static String EMAIL_PAYMENT = "";
-        public final static String CARD_NUMBER = "2222420000001113";
-        public final static String CARD_DATE = "0826";
-        public final static String CARD_CVV = "228";
-        public final static String CARD_OWNER_NAME = "testCardOwner";
-        public final static String CARD_NAME = "";
+        public final static String PERSONAL_ID = TestConfig.get("test.personalId", "TEST_PERSONAL_ID", "");
+        public final static String EMAIL_PAYMENT = TestConfig.get("test.emailPayment", "TEST_EMAIL_PAYMENT", "");
+        public final static String CARD_NUMBER = TestConfig.get("test.cardNumber", "TEST_CARD_NUMBER", "");
+        public final static String CARD_DATE = TestConfig.get("test.cardDate", "TEST_CARD_DATE", "");
+        public final static String CARD_CVV = TestConfig.get("test.cardCvv", "TEST_CARD_CVV", "");
+        public final static String CARD_OWNER_NAME = TestConfig.get("test.cardOwnerName", "TEST_CARD_OWNER_NAME", "");
+        public final static String CARD_NAME = TestConfig.get("test.cardName", "TEST_CARD_NAME", "");
         public final static String PAYMENT_AMOUNT = "10";
         public final static String BACKUP_PAYMENT_FIRST_NAME = "User";
         public final static String BACKUP_PAYMENT_LAST_NAME = "Test";
-        public final static String BACKUP_CARD_NUMBER = "2223000048410010";
-        public final static String BACKUP_CARD_DATE = "0926";
-        public final static String BACKUP_CARD_CVV = "822";
+        public final static String BACKUP_CARD_NUMBER = TestConfig.get("test.backupCardNumber", "TEST_BACKUP_CARD_NUMBER", "");
+        public final static String BACKUP_CARD_DATE = TestConfig.get("test.backupCardDate", "TEST_BACKUP_CARD_DATE", "");
+        public final static String BACKUP_CARD_CVV = TestConfig.get("test.backupCardCvv", "TEST_BACKUP_CARD_CVV", "");
         public final static String INVALID_CARD_OWNER_ID = "52";
         public final static String INVALID_CARD_NUMBER = "2352355325322353";
         public final static String INVALID_CARD_DATE = "1241";
@@ -173,25 +174,25 @@ public class BaseConstant {
         public final static String INVALID_TOPUP_MY_CREDITS = "49";
         public final static String BALANCE_IS_BELOW = "20";
         public final static String TOPUP_MY_CREDITS = "70";
-        public final static String AMERICAN_EXPRESS_NUMBER = "374245455400126";
-        public final static String AMERICAN_EXPRESS_DATE = "0526";
-        public final static String AMERICAN_EXPRESS_CVV = "1234";
-        public final static String UNION_PAY_NUMBER = "6250941006528599";
-        public final static String UNION_PAY_DATE = "0626";
-        public final static String UNION_PAY_CVV = "123";
-        public final static String DISCOVER_NUMBER = "6011000180331112";
-        public final static String DISCOVER_DATE = "0226";
-        public final static String DISCOVER_CVV = "321";
-        public final static String JCB_NUMBER = "3566000020000410";
-        public final static String JCB_DATE = "0226";
-        public final static String JCB_CVV = "123";
-        public final static String WRONG_EXP_DATE_CARD_NUMBER = "5425233430109903";
-        public final static String WRONG_EXP_DATE_CARD_DATE = "1226";
-        public final static String CARDCOM_CARD_NUMBER = "4580000000000000";
-        public final static String CARDCOM_SECURITY_NUMBER = "123";
-        public final static String CARDCOM_OWNERS_ID = "040617649";
-        public final static String CARDCOM_OWNER_NAME = "Card Owner";
-        public final static String CARDCOM_EMAIL_ADDITIONAL = "test@mail.com";
+        public final static String AMERICAN_EXPRESS_NUMBER = TestConfig.get("test.amexCardNumber", "TEST_AMEX_CARD_NUMBER", "");
+        public final static String AMERICAN_EXPRESS_DATE = TestConfig.get("test.amexCardDate", "TEST_AMEX_CARD_DATE", "");
+        public final static String AMERICAN_EXPRESS_CVV = TestConfig.get("test.amexCardCvv", "TEST_AMEX_CARD_CVV", "");
+        public final static String UNION_PAY_NUMBER = TestConfig.get("test.unionPayCardNumber", "TEST_UNION_PAY_CARD_NUMBER", "");
+        public final static String UNION_PAY_DATE = TestConfig.get("test.unionPayCardDate", "TEST_UNION_PAY_CARD_DATE", "");
+        public final static String UNION_PAY_CVV = TestConfig.get("test.unionPayCardCvv", "TEST_UNION_PAY_CARD_CVV", "");
+        public final static String DISCOVER_NUMBER = TestConfig.get("test.discoverCardNumber", "TEST_DISCOVER_CARD_NUMBER", "");
+        public final static String DISCOVER_DATE = TestConfig.get("test.discoverCardDate", "TEST_DISCOVER_CARD_DATE", "");
+        public final static String DISCOVER_CVV = TestConfig.get("test.discoverCardCvv", "TEST_DISCOVER_CARD_CVV", "");
+        public final static String JCB_NUMBER = TestConfig.get("test.jcbCardNumber", "TEST_JCB_CARD_NUMBER", "");
+        public final static String JCB_DATE = TestConfig.get("test.jcbCardDate", "TEST_JCB_CARD_DATE", "");
+        public final static String JCB_CVV = TestConfig.get("test.jcbCardCvv", "TEST_JCB_CARD_CVV", "");
+        public final static String WRONG_EXP_DATE_CARD_NUMBER = TestConfig.get("test.wrongExpCardNumber", "TEST_WRONG_EXP_CARD_NUMBER", "");
+        public final static String WRONG_EXP_DATE_CARD_DATE = TestConfig.get("test.wrongExpCardDate", "TEST_WRONG_EXP_CARD_DATE", "");
+        public final static String CARDCOM_CARD_NUMBER = TestConfig.get("test.cardcomCardNumber", "TEST_CARDCOM_CARD_NUMBER", "");
+        public final static String CARDCOM_SECURITY_NUMBER = TestConfig.get("test.cardcomSecurityNumber", "TEST_CARDCOM_SECURITY_NUMBER", "");
+        public final static String CARDCOM_OWNERS_ID = TestConfig.get("test.cardcomOwnersId", "TEST_CARDCOM_OWNERS_ID", "");
+        public final static String CARDCOM_OWNER_NAME = TestConfig.get("test.cardcomOwnerName", "TEST_CARDCOM_OWNER_NAME", "");
+        public final static String CARDCOM_EMAIL_ADDITIONAL = TestConfig.get("test.cardcomEmailAdditional", "TEST_CARDCOM_EMAIL_ADDITIONAL", "");
         public final static String CARDCOM_NAME_ADDITIONAL = "Test User Name";
     }
 
